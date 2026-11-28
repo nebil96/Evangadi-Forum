@@ -6,9 +6,12 @@ const port = 5004;
 
 //user routes middleware file
 const useRoutes = require("./routes/userRouter")
-
-//user routes middleware file
+//question routes middleware  file
 const questionRoute = require("./routes/questionRoute")
+//answe routes middleware file
+const answerRoute = require("./routes/answerRoute");
+//user routes middleware file
+
 // db connection config
 const dbConnection = require("./DB/dbConfig");
 const authMiddleWare = require("./middleWare/authMiddleware");
@@ -23,6 +26,7 @@ app.use("/api/users", useRoutes)
 app.use("/api/questions", authMiddleWare, questionRoute)
 
 //answers routes middleware
+app.use("/api/answers", authMiddleWare, answerRoute);
 
 async function start() {
     try{
