@@ -42,7 +42,7 @@ async function login (req, res) {
     try{
         const [user]= await dbConnection.query("SELECT username, userid, password FROM users WHERE email = ?", [email])
         if(user.length == 0){
-            return res.status(StatusCodes.BAD_REQUEST).json({msg: "invalid credential"})
+            return res.status(StatusCodes.UNAUTHORIZED).json({msg: "invalid credential"})
         }
         //compare password
         const isMatch = await bcrypt.compare(password, user[0].password)
