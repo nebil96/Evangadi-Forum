@@ -1,9 +1,13 @@
-const express = require ("express");
+const express = require("express");
 const router = express.Router();
+const { postQuestion, getAllQuestions, getSingleQuestion} = require("../Controller/questionController");
+//create quesions
+router.post("/", postQuestion);
 
+//read question
+router.get("/", getAllQuestions);
 
-router.get("/all-questions", (req, res ) =>{
-    res.send("all question")
-})
+// get single question
+router.get("/:question_id", getSingleQuestion);
 
-module.exports = router
+module.exports = router;
