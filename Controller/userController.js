@@ -6,18 +6,22 @@ const jwt = require ('jsonwebtoken')
 
 
 async function register (req, res) {
+const { username, firstname, lastname, email, password } = req.body;
 
-    const {username, firstname, lastname, email, password } = req.body;
+if (!email || !password || !firstname || !lastname || !username) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ msg: "please provide all required information" });
+}
 
-    if (!email || !password || !firstname || !lastname || !username){
-        return res.status(StatusCodes.BAD_REQUEST).json({msg:  "please provide all required information"})
-    }
+const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+if (!emailPattern.test(email)) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ msg: "please provide a valid email address" });
+}
     try{
         const [user] = await dbConnection.query("SELECT username, userid FROM users WHERE username = ? or email = ?", [username, email])
         if (user.length > 0){
         return res.status(StatusCodes.BAD_REQUEST).json({msg: "user already existed"})
         }
-        if (password.length <= 7){
+        if (password.length < 8){
             return res.status(StatusCodes.BAD_REQUEST).json({msg: "password must be at least 8 characters"})
         }
         //encrypt the password

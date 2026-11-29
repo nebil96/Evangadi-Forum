@@ -1,0 +1,76 @@
+    .signup {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    }
+
+    .signup form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    }
+
+    .signup input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+    }
+
+    .row {
+    display: flex;
+    gap: 12px;
+    }
+
+    .signup button {
+    padding: 12px;
+    background: #516cf0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    }
+
+    .link {
+    color: #ff8500;
+    cursor: pointer;
+    }
+
+    .center {
+    margin-top: 12px;
+    }
+        .error {
+    color: #d93025;
+    font-size: 14px;
+    }
+    .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    }
+
+    .row .field {
+    flex: 1;
+    }
+
+    .signup .inputError {
+    border-color: #d93025;
+    background: #fff5f5;
+    }
+
+    .errorText {
+    color: #d93025;
+    font-size: 13px;
+    }
+    .successText {
+  color: #1a8f3c;
+  font-size: 14px;
+}

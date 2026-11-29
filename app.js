@@ -1,6 +1,7 @@
 require("dotenv").config()
 const express = require ("express");
 const app =  express();
+const cors = require("cors");
 
 const port = 5004;
 
@@ -15,6 +16,9 @@ const answerRoute = require("./routes/answerRoute");
 // db connection config
 const dbConnection = require("./DB/dbConfig");
 const authMiddleWare = require("./middleWare/authMiddleware");
+
+// cors middleware, allows the React app to call this API
+app.use(cors());
 
 // json middleware to extract json data
 app.use(express.json())
