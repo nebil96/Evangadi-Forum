@@ -1,0 +1,87 @@
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.askButton {
+  padding: 10px 20px;
+  background: #516cf0;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.username {
+  color: #ff8500;
+  font-weight: bold;
+}
+
+.search {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.list {
+  border-top: 1px solid #ddd;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 8px;
+  border-bottom: 1px solid #ddd;
+  text-decoration: none;
+  color: #222;
+}
+
+.item:hover {
+  background: #f5f6fb;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 90px;
+  font-size: 13px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border: 1px solid #1c2c5b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1c2c5b;
+  font-size: 22px;
+}
+
+.title {
+  flex: 1;
+  font-size: 16px;
+}
+
+.arrow {
+  color: #1c2c5b;
+}
+.message {
+  padding: 20px 8px;
+  color: #666;
+}
