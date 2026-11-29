@@ -5,7 +5,7 @@ import axios from "../axiosConfig";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 
 
-function SignUp() {
+function SignUp({onSwitch}) {
     const [formData, setFormData] = useState({
     username: "",
     firstname: "",
@@ -64,8 +64,8 @@ const [success, setSuccess] = useState("");
 return (
     <div className={classes.signup}>
         <h3>Join the network</h3>
-        <p className={classes.sub}>
-        Already have an account? <span className={classes.link}>Sign in</span>
+        <p className={classes.sub} onClick={onSwitch} >
+        Already have an account? <span className={classes.link}  onClick={onSwitch} >Sign in</span>
         </p>
 <form onSubmit={handleSubmit} noValidate>
     <div className={classes.field}>

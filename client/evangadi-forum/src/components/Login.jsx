@@ -6,7 +6,7 @@ import axios from "../axiosConfig";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 
-function Login() {
+function Login({onSwitch}) {
   const navigate = useNavigate();
   const [errors, setErrors] = useState({});
 const [serverError, setServerError] = useState("");
@@ -57,7 +57,7 @@ async function handleSubmit(e) {
       <h3>Login to your account</h3>
       <p className={classes.sub}>
         Don't have an account?{" "}
-        <span className={classes.link}>Create a new account</span>
+        <span className={classes.link} onClick={onSwitch} >Create a new account</span>
       </p>
 
       <form onSubmit={handleSubmit} noValidate>

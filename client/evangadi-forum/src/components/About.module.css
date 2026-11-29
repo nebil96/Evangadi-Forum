@@ -1,0 +1,33 @@
+.about {
+  max-width: 480px;
+  padding: 30px;
+}
+
+.label {
+  color: #ff8500;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.about h1 {
+  color: #4b4472;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.about button {
+  padding: 10px 24px;
+  background: #ff8500;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
