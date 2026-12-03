@@ -5,12 +5,12 @@
     import classes from "./Home.module.css";
     import { useEffect, useState } from "react";
     import axios from "../axiosConfig";
-   
+
 
     function Home() {
         const [search, setSearch] = useState("");
         const navigate = useNavigate();
-const [filteredQuestions, setQuestions] = useState([]);
+const [questions, setQuestions] = useState([]);
 const [username, setUsername] = useState("");
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState("");
@@ -30,9 +30,6 @@ useEffect(() => {
       if (err.response?.status === 401) return logout();
       setError("Could not verify your account. Please try again later.");
       setLoading(false);
-      const filteredQuestions = questions.filter((q) =>
-  `${q.title} ${q.description}`.toLowerCase().includes(search.toLowerCase())
-);
       return;
     }
 
@@ -52,7 +49,9 @@ useEffect(() => {
 
   loadData();
 }, [navigate]);
-
+const filteredQuestions = questions.filter((q) =>
+  q.title.toLowerCase().includes(search.toLowerCase())
+);
     return (
         <section className={classes.home}>
         <div className={classes.top}>
@@ -78,6 +77,9 @@ useEffect(() => {
   {!loading && !error && filteredQuestions.length === 0 && (
     <p className={classes.message}>No questions yet. Be the first to ask!</p>
   )}
+  {questions.length > 0 && filteredQuestions.length === 0 && (
+  <p className={classes.message}>No questions match your search.</p>
+)}
 
   {filteredQuestions.map((q) => (
     <Link
