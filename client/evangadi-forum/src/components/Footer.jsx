@@ -18,7 +18,7 @@ function Footer() {
 
         <div className={classes.column}>
           <h4>Useful Link</h4>
-          <Link to="/">How it works</Link>
+          <Link to="/how-it-works">How it works</Link>
           <Link to="/">Terms of Service</Link>
           <Link to="/">Privacy policy</Link>
         </div>

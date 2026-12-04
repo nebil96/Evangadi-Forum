@@ -21,16 +21,14 @@ function Header() {
 
       <nav className={classes.nav}>
         <Link to={token ? "/home" : "/"}>Home</Link>
-        <Link to="/">How it works</Link>
+        <Link to="/how-it-works">How it works</Link>
 
         {token ? (
           <button onClick={handleLogout} className={classes.button}>
             LOG OUT
           </button>
         ) : (
-          <Link to="/" className={classes.button}>
-            SIGN IN
-          </Link>
+          <Link to="/" state={{ showLogin: true }} className={classes.button}>SIGN IN</Link>
         )}
       </nav>
     </header>

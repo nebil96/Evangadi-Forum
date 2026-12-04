@@ -1,5 +1,5 @@
 import React from 'react'
-
+import { Link } from "react-router-dom";
 import classes from "./About.module.css";
 
 function About() {
@@ -17,7 +17,9 @@ function About() {
         Whether you are willing to share your knowledge or you are just looking
         to meet mentors of your own, please start by joining the network here.
       </p>
-      <button type="button">HOW IT WORKS</button>
+      <Link to="/how-it-works" className={classes.button}>
+  HOW IT WORKS
+</Link>
     </section>
   );
 }

@@ -1,11 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect} from "react";
 import SignUp from "../components/SignUp";
 import Login from "../components/Login";
 import About from "../components/About";
 import classes from "./Landing.module.css";
+import { Navigate, useLocation} from "react-router-dom";
 
 function Landing() {
-  const [showLogin, setShowLogin] = useState(true);
+ const location = useLocation();
+const [showLogin, setShowLogin] = useState(true);
+
+useEffect(() => {
+  if (location.state?.showLogin) setShowLogin(true);
+}, [location]);
+
+const token = localStorage.getItem("token");
+if (token) return <Navigate to="/home" replace />;
 
   function toggleForm() {
     setShowLogin(!showLogin);

@@ -1,0 +1,101 @@
+    .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    }
+
+    .heading {
+    font-size: 26px;
+    margin-bottom: 12px;
+    }
+
+    .question h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #3b2a14;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #ff8500;
+    }
+
+    .question h3 svg {
+    color: #516cf0;
+    }
+
+    .question p {
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 15px;
+    }
+
+    .communityHeading {
+    margin-top: 40px;
+    padding: 16px 0;
+    font-size: 30px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    }
+
+    .answers {
+    margin: 20px 0 30px;
+    }
+
+    .answerItem {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    background: #f5f6fb;
+    border-radius: 4px;
+    }
+
+    .user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+    font-size: 12px;
+    }
+
+    .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1c2c5b;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    .form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    }
+
+    .form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #1c2c5b;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    }
+
+    .form button {
+    align-self: flex-start;
+    padding: 10px 24px;
+    background: #516cf0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    }
+        .form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    }

@@ -44,3 +44,17 @@
   border-radius: 100% 0 0 0;
   z-index: -1;
 }
+.button {
+  display: inline-block;
+  background: #ff8500;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #e67700;
+}
