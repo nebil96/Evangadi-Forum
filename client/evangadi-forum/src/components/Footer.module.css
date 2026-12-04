@@ -1,0 +1,65 @@
+    .footer {
+    background: #3b455c;
+    color: #fff;
+    padding: 40px 8%;
+    }
+
+    .inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    }
+
+    .logo {
+    height: 32px;
+    display: block;
+    margin-bottom: 16px;
+    filter: brightness(0) invert(1); /* remove if you have a white logo */
+    }
+
+    .socials {
+    display: flex;
+    gap: 12px;
+    }
+
+    .socials a {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    }
+
+    .column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    }
+
+    .column h4 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    }
+
+    .column a,
+    .column p {
+    color: #9aa3b5;
+    font-size: 13px;
+    text-decoration: none;
+    margin: 0;
+    }
+
+    .column a:hover {
+    color: #fff;
+    }
+
+    @media (max-width: 768px) {
+    .inner {
+        flex-direction: column;
+    }
+    }

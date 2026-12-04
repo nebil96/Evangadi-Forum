@@ -1,6 +1,8 @@
 .about {
   max-width: 480px;
   padding: 30px;
+  position: relative;
+  overflow: hidden;
 }
 
 .label {
@@ -30,4 +32,15 @@
   border-radius: 4px;
   font-size: 15px;
   cursor: pointer;
+}
+.about::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 220px;
+  height: 260px;
+  background: #fbc4c0;
+  border-radius: 100% 0 0 0;
+  z-index: -1;
 }

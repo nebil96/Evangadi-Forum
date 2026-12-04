@@ -1,0 +1,87 @@
+    .ask {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    }
+
+    .steps h2 {
+    font-size: 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ff8500;
+    display: inline-block;
+    }
+
+    .steps ul {
+    list-style: none;
+    margin-top: 20px;
+    }
+
+    .steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    }
+
+    .steps li svg {
+    color: #1c2c5b;
+    flex-shrink: 0;
+    }
+
+    .formBox {
+    margin-top: 40px;
+    text-align: center;
+    }
+
+    .formBox h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    }
+
+    .formBox form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+    }
+
+    .formBox input,
+    .formBox textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #1c2c5b;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    }
+
+    .formBox button {
+    align-self: flex-start;
+    padding: 10px 24px;
+    background: #516cf0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    }
+    .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    }
+
+    .formBox .inputError {
+    border-color: #d93025;
+    background: #fff5f5;
+    }
+
+    .errorText {
+    color: #d93025;
+    font-size: 13px;
+    }
+    .formBox button:disabled {
+  background: #9aa7f5;
+  cursor: not-allowed;
+}

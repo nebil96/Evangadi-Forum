@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from "react";
 import classes from "./SignUp.module.css";
 import axios from "../axiosConfig";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 
 
@@ -13,6 +14,7 @@ function SignUp({onSwitch}) {
     email: "",
     password: "",
 });
+const [showPassword, setShowPassword] = useState(false);
 const [errors, setErrors] = useState({});
 const [serverError, setServerError] = useState("");
 const [success, setSuccess] = useState("");
@@ -117,16 +119,27 @@ return (
         {errors.email && <small className={classes.errorText}>{errors.email}</small>}
     </div>
 
+    
     <div className={classes.field}>
+    <div className={classes.passwordWrap}>
         <input
-        type="password"
+        type={showPassword ? "text" : "password"}
         name="password"
         placeholder="Password"
         value={formData.password}
         onChange={handleChange}
         className={errors.password ? classes.inputError : ""}
         />
-        {errors.password && <small className={classes.errorText}>{errors.password}</small>}
+        <button
+        type="button"
+        className={classes.eye}
+        onClick={() => setShowPassword(!showPassword)}
+        aria-label="Toggle password visibility"
+        >
+        {showPassword ? <FaEyeSlash /> : <FaEye />}
+        </button>
+    </div>
+    {errors.password && <small className={classes.errorText}>{errors.password}</small>}
     </div>
     {serverError && <small className={classes.errorText}>{serverError}</small>}
     {success && <small className={classes.successText}>{success}</small>}
