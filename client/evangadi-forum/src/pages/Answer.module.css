@@ -122,3 +122,25 @@
   background: #9aa7f5;
   cursor: not-allowed;
 }
+.answerItem p {
+  flex: 1;
+}
+
+.likeButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 15px;
+}
+
+.likeButton:hover {
+  color: #d93025;
+}
+
+.liked {
+  color: #d93025;
+}

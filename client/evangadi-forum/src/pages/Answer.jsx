@@ -1,8 +1,9 @@
     import { useEffect, useState } from "react";
     import { Link, useNavigate, useParams } from "react-router-dom";
-    import { FaArrowCircleRight, FaUser } from "react-icons/fa";
+    import { FaArrowCircleRight, FaUser, FaHeart, FaRegHeart  } from "react-icons/fa";
     import axios from "../axiosConfig";
     import classes from "./Answer.module.css";
+    
 
     function Answer() {
     const { questionid } = useParams();
@@ -78,6 +79,28 @@
         setSending(false);
     }
     }
+
+        async function handleLike(answerid) {
+    try {
+        const { data } = await axios.post(`/answers/${answerid}/like`);
+
+        // update only the answer that was clicked
+        setAnswers((current) =>
+        current.map((a) =>
+            a.answerid === answerid
+            ? { ...a, liked: data.liked, likes: data.likes }
+            : a
+        )
+        );
+    } catch (err) {
+        if (err.response?.status === 401) {
+        localStorage.removeItem("token");
+        navigate("/");
+        return;
+        }
+        console.log(err.response?.data?.msg || err.message);
+    }
+    }
     return (
         <section className={classes.page}>
         {loading && <p className={classes.message}>Loading...</p>}
@@ -109,18 +132,28 @@
                     No answers yet. Be the first to answer!
                 </p>
                 )}
+    {answers.map((a) => (
+    <div key={a.answerid} className={classes.answerItem}>
+        <div className={classes.user}>
+        <div className={classes.avatar}>
+            <FaUser />
+        </div>
+        <span>{a.username}</span>
+        </div>
 
-                {answers.map((a) => (
-                <div key={a.answerid} className={classes.answerItem}>
-                    <div className={classes.user}>
-                    <div className={classes.avatar}>
-                        <FaUser />
-                    </div>
-                    <span>{a.username}</span>
-                    </div>
-                    <p>{a.answer}</p>
-                </div>
-                ))}
+        <p>{a.answer}</p>
+
+        <button
+        type="button"
+        className={classes.likeButton}
+        onClick={() => handleLike(a.answerid)}
+        aria-label={a.liked ? "Unlike this answer" : "Like this answer"}
+        >
+        {a.liked ? <FaHeart className={classes.liked} /> : <FaRegHeart />}
+        <span>{a.likes}</span>
+        </button>
+    </div>
+    ))}
             </div>
 
                 <form className={classes.form} onSubmit={handleSubmit} noValidate>
