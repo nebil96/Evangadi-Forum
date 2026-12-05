@@ -99,3 +99,26 @@
     opacity: 0.6;
     cursor: not-allowed;
     }
+    .message {
+  padding: 16px 0;
+  color: #666;
+}
+
+.back {
+  color: #516cf0;
+  text-decoration: none;
+}
+.form .inputError {
+  border-color: #d93025;
+  background: #fff5f5;
+}
+
+.errorText {
+  color: #d93025;
+  font-size: 13px;
+}
+
+.form button:disabled {
+  background: #9aa7f5;
+  cursor: not-allowed;
+}
